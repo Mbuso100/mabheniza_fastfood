@@ -31,12 +31,22 @@ nav button{flex:1;background:none;color:var(--ink);border-radius:0;min-height:60
 nav button.on{background:var(--p);color:#fff}
 footer{text-align:center;font-size:.8rem;color:var(--d)}
 #toast{position:fixed;bottom:90px;left:16px;right:16px;background:var(--ink);color:#fff;padding:12px;border-radius:8px;text-align:center}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;background:#F8F6F4}
+main{width:100%;flex:1}footer{width:100%;color:#7A6A60}
+header{background:var(--d);border-bottom:4px solid var(--p)}
+h2{color:var(--ink);font-size:1rem}
+.card{border-color:#E7E0DB}
+.list{background:#fff;border:1px solid #E7E0DB;border-radius:10px;overflow:hidden}
+.list .item{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;border:0;border-bottom:1px solid #EEE8E4;border-radius:0;font-weight:500;font-size:.9rem}
+.list .item b{display:inline;font-size:.95rem;white-space:nowrap}
+nav{border-top:1px solid #E7E0DB}nav button.on{background:var(--bg);color:var(--p);box-shadow:inset 0 3px var(--p)}
+.about p{margin:0 0 10px}.about p:last-child{margin:0}
 </style>
 </head>
 <body>
-<header><h1>MABHENIZA TAKE-AWAY</h1><p>Sales, menu and profit on your phone</p></header>
+<header><h1>MABHENIZA TAKE-AWAY</h1><p>Owner’s record book · Sales, menu and profit</p></header>
 <main></main>
-<footer>built by Ndlovu Business Technologies · 084 785 9146</footer>
+<footer>built by Ndlovu Tech</footer>
 <div id="toast" role="status" hidden></div>
 <nav></nav>
 <script src="config.js"></script>
@@ -84,11 +94,11 @@ Today(){
   return `<div class="card">Profit today<div class="big">${R(s-c)}</div></div>`
    +card("Sales today",`<b>${R(s)}</b>`)+card("Costs today",`<b>${R(c)}</b>`)
    +`<p>${best?`Best seller: <b>${esc(best[0])}</b> (${best[1]} sold)`:"No menu items sold yet today."}</p><h2>Today’s activity</h2>`
-   +(day.reverse().map(e=>card(`${names[e.type]||""}: ${esc(e.note)}<br><small>${new Date(e.t).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</small>`,`<b>${R(e.amt)}</b> `+btn("del",e.id,"Delete","alt"))).join("")||"<p>Tap Sell to record your first sale.</p>");
+   +(day.reverse().map(e=>card(`${names[e.type]||""}: ${esc(e.note)}<br><small>${new Date(e.t).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</small>`,`<b>${R(e.amt)}</b> `+btn("del",e.id,"Delete","alt"))).join("")||"<p>Tap Record to add your first sale.</p>");
 },
 Sell(){
-  return `<div class="grid">${btn("other","","Other sales")}${btn("cost","","Add a cost","alt")}</div>`
-   +cats().map(c=>`<h2>${esc(c)}</h2><div class="grid">`+db.products.filter(p=>p.cat===c).map(p=>btn("sell",p.id,`${esc(p.name)}<b>${R(p.price)}</b>${p.trackStock?p.stock+" left":""}`,"item")).join("")+"</div>").join("");
+  return `<h2>Record a sale</h2><p>Tap what was sold to add it to today’s records.</p><div class="grid">${btn("other","","Other sales")}${btn("cost","","Add a cost","alt")}</div>`
+   +cats().map(c=>`<h2>${esc(c)}</h2><div class="list">`+db.products.filter(p=>p.cat===c).map(p=>btn("sell",p.id,`<span>${esc(p.name)}${p.trackStock?` <small>(${p.stock} left)</small>`:""}</span><b>+ ${R(p.price)}</b>`,"item")).join("")+"</div>").join("");
 },
 Menu(){
   return `<form class="card"><h2>Add a new item</h2><input name="n" placeholder="Name, e.g. FRIES (large)" required maxlength="60">
@@ -103,15 +113,18 @@ Tabs(){
    +(db.people.map(p=>card(`<b>${esc(p.name)}</b><br>Owes ${R(owes(p.id))}`,btn("tab",p.id,"+ Took on tab")+" "+btn("paid",p.id,"Paid","alt"))).join("")||"<p>Add a person to start a tab.</p>");
 },
 More(){
-  return `<h2>Shop details</h2><div class="card">Delivery: R10 &amp; R7<br>Call for delivery: <a href="tel:0837189016">083 718 9016</a><br>Monday – Friday: 08h00 – 22h00<br>Saturday &amp; Sunday: 00h00</div>
-  <h2>Backup</h2><p>Records live only on this phone. Save a backup often.</p><div class="grid">${btn("backup","","Save backup")}${btn("restore","","Restore backup","alt")}</div><input type="file" id="file" accept=".json,application/json" hidden>
-  <h2>Install on your phone</h2><div class="card"><b>Android (Chrome):</b> open the ⋮ menu, then tap “Install app” or “Add to Home screen”.<br><b>iPhone (Safari):</b> tap Share, then “Add to Home Screen”.<br>Open it once while online so it can work offline.</div>
-  <h2>Online upgrade</h2><p>This app works on one phone only. Ask us about a future online version.</p>${btn("wa","","Ask on WhatsApp")}
-  <h2>Start over</h2>${btn("wipe","","Delete all my records","alt")}`;
+  return `<h2>Backup</h2><p>Save a backup often and keep a copy off this phone.</p><div class="grid">${btn("backup","","Save backup")}${btn("restore","","Restore backup","alt")}</div><input type="file" id="file" accept=".json,application/json" hidden>
+  <h2>Online upgrade</h2><p>Interested in a future online version?</p>${btn("wa","","Ask on WhatsApp")}
+  <h2>Start over</h2>${btn("wipe","","Delete all my records","alt")}
+  <h2>About this app</h2><div class="card about">
+  <p>A private record book for the owner of MABHENIZA TAKE-AWAY. It is not for customer orders.</p>
+  <p><b>How it works:</b> record sales and costs, manage the menu and stock, and track customer credit.</p>
+  <p><b>Your data:</b> records are kept in this phone’s local storage. Save a backup regularly. If the phone is lost, install the app again and restore your backup. Without one, the records are lost.</p>
+  <p><b>Installing:</b> open the app link while online, then choose “Install app” or “Add to Home screen” in your browser.</p></div>`;
 }};
 function render(){
   $("main").innerHTML=views[tab]();
-  $("nav").innerHTML=[["Today","Today"],["Sell","Sell"],["Menu","Stock/Menu"],["Tabs","Credit/Tabs"],["More","More"]].map(([k,l])=>btn("go",k,l,k===tab?"on":"")).join("");
+  $("nav").innerHTML=[["Today","Today"],["Sell","Record"],["Menu","Stock/Menu"],["Tabs","Credit/Tabs"],["More","More"]].map(([k,l])=>btn("go",k,l,k===tab?"on":"")).join("");
 }
 const acts={
   go(id){tab=id;render();scrollTo(0,0)},
