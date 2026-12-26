@@ -1,7 +1,6 @@
 // Menu from the shop sign. Changes here only apply to a new install or after "Delete all my records".
 const CONFIG = {
   key: "mabheniza_take_away_v1",
-  whatsapp: "27847859146", // Ndlovu Business Technologies
   starterProducts: Object.entries({
     "Something meaty": "IZINSO:70|ISIBINDI:70|SAUSAGE:6|YABABA:12|HALF CHICKEN:70|FULL CHICKEN:140|VIENNA:2|INQINA:1.5",
     "Combos": "WINGS WITH FRIES:50|FISH WITH FRES:30|QUANTER LEG WITH FRIES:40|SLICES WITH FRIES AND CHEESE:18|IGWINYA WITH POLONY:6|IGWINYA WITH CHEESE:8|IGWINYA WITH FRIES:12",

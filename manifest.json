@@ -1,5 +1,5 @@
 {"name":"MABHENIZA TAKE-AWAY","short_name":"Mabheniza","description":"Sales, menu and profit on your phone",
 "start_url":"./index.html","scope":"./","display":"standalone","orientation":"portrait",
-"background_color":"#FFF7ED","theme_color":"#C2410C",
+"background_color":"#F7F5F3","theme_color":"#C2410C",
 "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
 {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}

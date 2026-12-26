@@ -8,45 +8,45 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--p:#C2410C;--d:#9A3412;--bg:#FFF7ED;--ink:#2B1608}
+:root{--p:#C2410C;--on:#fff;--d:color-mix(in srgb,var(--p) 72%,#000);--soft:color-mix(in srgb,var(--p) 9%,#fff);--ink:#231A15;--mute:#756860;--line:#E9E2DD;--bg:#F7F5F3}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(80px + env(safe-area-inset-bottom))}
-header{background:var(--p);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 12px;border-bottom:6px solid var(--d)}
-h1{margin:0;font:900 1.45rem/1.1 "Arial Narrow",Impact,system-ui,sans-serif}
-header p{margin:4px 0 0;font-size:.85rem}
-main,footer{max-width:600px;margin:auto;padding:12px}
-h2{font-size:1.05rem;color:var(--d);margin:18px 0 8px}
-.card{background:#fff;border:1px solid #FDBA74;border-radius:10px;padding:12px;margin-bottom:8px}
+body{margin:0;font:16px/1.4 system-ui,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{display:flex;gap:12px;align-items:center;background:var(--p);color:var(--on);padding:calc(12px + env(safe-area-inset-top)) 16px 14px}
+#logo{flex:none;width:46px;height:46px;border-radius:12px;background:#fff;color:var(--d);display:grid;place-items:center;font-weight:900;font-size:1.6rem;overflow:hidden}
+img{width:100%;height:100%;object-fit:contain}
+h1{margin:0;font-size:1.15rem;line-height:1.2;overflow-wrap:anywhere}header p{margin:2px 0 0;font-size:.8rem}
+main{max-width:600px;margin:auto;padding:16px}
+h2{font-size:1rem;margin:22px 0 10px}p{margin:8px 0;color:var(--mute)}
+button,input{font:inherit;min-height:48px;border-radius:12px;padding:10px 14px}
+input{width:100%;border:1px solid #CFC4BD;background:#fff;color:var(--ink);margin:4px 0 10px}
+input[type=color]{width:48px;padding:4px;margin:0}
+button{border:0;background:var(--p);color:var(--on);font-weight:700;cursor:pointer}
+button.alt{background:var(--soft);color:var(--d)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hero{background:var(--d);color:#fff;border-radius:20px;padding:20px}
+.big{font-size:3rem;font-weight:800;line-height:1.1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.stat b{display:block;font-size:1.5rem}
 .row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.big{font-size:2rem;font-weight:800;color:var(--d)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-button,input{font:inherit;border-radius:8px;min-height:44px;padding:8px 12px}
-input{width:100%;border:1px solid #C9A58A;background:#fff;color:var(--ink);margin-bottom:8px}
-button{border:0;background:var(--p);color:#fff;font-weight:700;cursor:pointer}
-button.alt{background:#fff;color:var(--d);border:1px solid var(--p)}
-.item{text-align:left;background:#fff;color:var(--ink);border:2px solid var(--p);min-height:72px;font-size:.85rem}
-.item b{display:block;font-size:1.15rem;color:var(--p)}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:2px solid var(--p);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;color:var(--ink);border-radius:0;min-height:60px;padding:4px;font-size:.8rem}
-nav button.on{background:var(--p);color:#fff}
-footer{text-align:center;font-size:.8rem;color:var(--d)}
-#toast{position:fixed;bottom:90px;left:16px;right:16px;background:var(--ink);color:#fff;padding:12px;border-radius:8px;text-align:center}
-body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;background:#F8F6F4}
-main{width:100%;flex:1}footer{width:100%;color:#7A6A60}
-header{background:var(--d);border-bottom:4px solid var(--p)}
-h2{color:var(--ink);font-size:1rem}
-.card{border-color:#E7E0DB}
-.list{background:#fff;border:1px solid #E7E0DB;border-radius:10px;overflow:hidden}
-.list .item{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;border:0;border-bottom:1px solid #EEE8E4;border-radius:0;font-weight:500;font-size:.9rem}
-.list .item b{display:inline;font-size:.95rem;white-space:nowrap}
-nav{border-top:1px solid #E7E0DB}nav button.on{background:var(--bg);color:var(--p);box-shadow:inset 0 3px var(--p)}
-.about p{margin:0 0 10px}.about p:last-child{margin:0}
+.wide{width:100%;min-height:58px;font-size:1.1rem;margin-top:12px}
+.item{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;gap:8px;background:#fff;color:var(--ink);border:1px solid var(--line);min-height:92px;font-weight:600;font-size:.85rem;overflow-wrap:anywhere}
+.item b{color:var(--d);font-size:1.15rem}
+.seg{display:flex;gap:6px}.seg button{flex:1}
+.swatch{width:48px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.swatch.on{box-shadow:0 0 0 3px var(--ink)}
+.preview{width:72px;height:72px;border-radius:16px;overflow:hidden;background:var(--soft);color:var(--d);display:grid;place-items:center;font-size:2.4rem;font-weight:900}
+details summary{font-weight:700;min-height:32px;cursor:pointer}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;color:var(--mute);border-radius:0;min-height:66px;padding:8px 2px;font-size:.75rem}
+nav button.on{color:var(--d)}nav svg{width:24px;height:24px;padding:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on span{background:var(--soft);border-radius:99px;padding:0 10px}
+#toast{position:fixed;bottom:96px;left:16px;right:16px;background:var(--ink);color:#fff;padding:12px;border-radius:12px;text-align:center}
 </style>
 </head>
 <body>
-<header><h1>MABHENIZA TAKE-AWAY</h1><p>Owner’s record book · Sales, menu and profit</p></header>
+<header><div id="logo">M</div><div><h1></h1><p></p></div></header>
 <main></main>
-<footer>built by Ndlovu Tech</footer>
 <div id="toast" role="status" hidden></div>
 <nav></nav>
 <script src="config.js"></script>
@@ -66,6 +66,21 @@ try{
     catch(e){localStorage.setItem(CONFIG.key+"_damaged",raw);alert("Saved records could not be read. A copy was kept. Please restore your last backup.")}
   }
 }catch(e){alert("This browser is blocking storage, so records will not be saved.")}
+const SKEY=CONFIG.key+"_settings";
+const DEF={name:"MABHENIZA TAKE-AWAY",tag:"Sales, menu and profit",color:"#c2410c",logo:"",phone:"",delivery:"083 718 9016"};
+const clean=o=>{const s={...DEF};for(const k in DEF)if(typeof o?.[k]==="string")s[k]=o[k];
+  if(!/^#[0-9a-f]{6}$/i.test(s.color))s.color=DEF.color;
+  if(!/^data:image\/(png|jpeg|webp);base64,[\w+\/=]+$/.test(s.logo))s.logo="";return s};
+let set={...DEF},sub="menu";
+try{set=clean(JSON.parse(localStorage.getItem(SKEY)))}catch(e){}
+const mark=()=>set.logo?`<img src="${set.logo}" alt="Shop logo">`:"M";
+function brand(){
+  const [r,g,b]=[1,3,5].map(i=>parseInt(set.color.slice(i,i+2),16)),on=r*.299+g*.587+b*.114>160?"#231A15":"#fff";
+  const st=document.documentElement.style;st.setProperty("--p",set.color);st.setProperty("--on",on);
+  $("meta[name=theme-color]").content=set.color;
+  $("h1").textContent=document.title=set.name||DEF.name;$("header p").textContent=set.tag;$("#logo").innerHTML=mark();
+}
+function saveSet(){try{localStorage.setItem(SKEY,JSON.stringify(set))}catch(e){alert("Could not save. Phone storage may be full.")}brand()}
 function save(){
   try{localStorage.setItem(CONFIG.key,JSON.stringify(db))}
   catch(e){alert("Could not save. Phone storage may be full.")}
@@ -84,6 +99,9 @@ const card=(a,b)=>`<div class="card row"><span>${a}</span><span>${b}</span></div
 const btn=(act,id,label,cls="")=>`<button type="button" class="${cls}" data-a="${act}" data-id="${id}">${label}</button>`;
 const cats=()=>[...new Set(db.products.map(p=>p.cat))];
 const names={sale:"Sale",cost:"Cost",tab:"On tab",paid:"Paid"};
+const tile=p=>btn("sell",p.id,`<span>${esc(p.name)}${p.trackStock?` <small>(${p.stock} left)</small>`:""}</span><b>${R(p.price)}</b>`,"item");
+const seg=()=>`<div class="seg">${btn("sub","menu","Menu",sub==="menu"?"":"alt")}${btn("sub","stock","Stock",sub==="stock"?"":"alt")}</div>`;
+const field=(k,label,type="text")=>`<label>${label}<input data-set="${k}" type="${type}" value="${esc(set[k])}" maxlength="60"></label>`;
 const views={
 Today(){
   const day=db.log.filter(e=>new Date(e.t).toDateString()===new Date().toDateString());
@@ -91,21 +109,25 @@ Today(){
   const s=sum("sale","tab"),c=sum("cost"),q={};
   day.forEach(e=>{if(e.pid)q[e.note]=(q[e.note]||0)+1});
   const best=Object.entries(q).sort((a,b)=>b[1]-a[1])[0];
-  return `<div class="card">Profit today<div class="big">${R(s-c)}</div></div>`
-   +card("Sales today",`<b>${R(s)}</b>`)+card("Costs today",`<b>${R(c)}</b>`)
-   +`<p>${best?`Best seller: <b>${esc(best[0])}</b> (${best[1]} sold)`:"No menu items sold yet today."}</p><h2>Today’s activity</h2>`
-   +(day.reverse().map(e=>card(`${names[e.type]||""}: ${esc(e.note)}<br><small>${new Date(e.t).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</small>`,`<b>${R(e.amt)}</b> `+btn("del",e.id,"Delete","alt"))).join("")||"<p>Tap Record to add your first sale.</p>");
+  const all={};db.log.forEach(e=>{if(e.pid)all[e.pid]=(all[e.pid]||0)+1});
+  const quick=[...db.products].sort((a,b)=>(all[b.id]||0)-(all[a.id]||0)||(b.cat==="Foody")-(a.cat==="Foody")).slice(0,4);
+  return `<div class="hero">Profit today<div class="big">${R(s-c)}</div></div>
+  <div class="grid"><div class="card stat">Sales<b>${R(s)}</b></div><div class="card stat">Costs<b>${R(c)}</b></div></div>`
+   +btn("go","Sell","+ New sale","wide")+`<h2>Quick sale</h2><div class="grid">${quick.map(tile).join("")}</div>`
+   +(best?`<p>Best seller: <b>${esc(best[0])}</b> (${best[1]} sold)</p>`:"")+`<h2>Today’s activity</h2>`
+   +(day.reverse().map(e=>card(`${names[e.type]||""}: ${esc(e.note)}<br><small>${new Date(e.t).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</small>`,`<b>${R(e.amt)}</b> `+btn("del",e.id,"Delete","alt"))).join("")||"<p>No sales yet today.</p>");
 },
 Sell(){
-  return `<h2>Record a sale</h2><p>Tap what was sold to add it to today’s records.</p><div class="grid">${btn("other","","Other sales")}${btn("cost","","Add a cost","alt")}</div>`
-   +cats().map(c=>`<h2>${esc(c)}</h2><div class="list">`+db.products.filter(p=>p.cat===c).map(p=>btn("sell",p.id,`<span>${esc(p.name)}${p.trackStock?` <small>(${p.stock} left)</small>`:""}</span><b>+ ${R(p.price)}</b>`,"item")).join("")+"</div>").join("");
+  return `<div class="grid">${btn("other","","Other sale")}${btn("cost","","Add a cost","alt")}</div>`
+   +cats().map(c=>`<h2>${esc(c)}</h2><div class="grid">${db.products.filter(p=>p.cat===c).map(tile).join("")}</div>`).join("");
 },
 Menu(){
-  return `<form class="card"><h2>Add a new item</h2><input name="n" placeholder="Name, e.g. FRIES (large)" required maxlength="60">
+  if(sub==="stock")return seg()+"<h2>Stock count</h2>"+db.products.map(p=>card(`<b>${esc(p.name)}</b><br>${p.trackStock?p.stock+" in stock":"Not counted"}`,btn("stock",p.id,"Add stock","alt"))).join("");
+  return seg()+`<form class="card"><h2>Add a new item</h2><input name="n" placeholder="Name, e.g. FRIES (large)" required maxlength="60">
   <input name="p" type="number" step="0.01" min="0.01" placeholder="Price in rand" required>
   <input name="c" list="cl" placeholder="Group, e.g. Foody" required maxlength="30"><datalist id="cl">${cats().map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
   <input name="s" type="number" min="0" step="1" placeholder="Stock count (optional)"><button>Add item</button></form>`
-  +db.products.map(p=>card(`<b>${esc(p.name)}</b><br>${R(p.price)}${p.trackStock?` · ${p.stock} in stock`:""}`,btn("price",p.id,"Edit price","alt")+" "+btn("stock",p.id,"Add stock","alt")+" "+btn("remove",p.id,"Remove","alt"))).join("");
+  +db.products.map(p=>card(`<b>${esc(p.name)}</b><br>${R(p.price)}`,btn("price",p.id,"Edit price","alt")+" "+btn("remove",p.id,"Remove","alt"))).join("");
 },
 Tabs(){
   const total=db.people.reduce((s,p)=>s+Math.max(0,owes(p.id)),0);
@@ -113,18 +135,18 @@ Tabs(){
    +(db.people.map(p=>card(`<b>${esc(p.name)}</b><br>Owes ${R(owes(p.id))}`,btn("tab",p.id,"+ Took on tab")+" "+btn("paid",p.id,"Paid","alt"))).join("")||"<p>Add a person to start a tab.</p>");
 },
 More(){
-  return `<h2>Backup</h2><p>Save a backup often and keep a copy off this phone.</p><div class="grid">${btn("backup","","Save backup")}${btn("restore","","Restore backup","alt")}</div><input type="file" id="file" accept=".json,application/json" hidden>
-  <h2>Online upgrade</h2><p>Interested in a future online version?</p>${btn("wa","","Ask on WhatsApp")}
-  <h2>Start over</h2>${btn("wipe","","Delete all my records","alt")}
-  <h2>About this app</h2><div class="card about">
-  <p>A private record book for the owner of MABHENIZA TAKE-AWAY. It is not for customer orders.</p>
-  <p><b>How it works:</b> record sales and costs, manage the menu and stock, and track customer credit.</p>
-  <p><b>Your data:</b> records are kept in this phone’s local storage. Save a backup regularly. If the phone is lost, install the app again and restore your backup. Without one, the records are lost.</p>
-  <p><b>Installing:</b> open the app link while online, then choose “Install app” or “Add to Home screen” in your browser.</p></div>`;
+  const colors=[["#c2410c","Orange"],["#b91c1c","Red"],["#166534","Green"],["#1d4ed8","Blue"],["#6b21a8","Purple"],["#292524","Black"]];
+  return `<h2>Shop logo</h2><div class="card row"><div class="preview">${mark()}</div><div>${btn("pick","",set.logo?"Change logo":"Upload logo")} ${set.logo?btn("nologo","","Remove","alt"):""}</div></div><input type="file" id="logofile" accept="image/*" hidden>
+  <h2>Shop details</h2><div class="card">${field("name","Shop name")}${field("tag","Tagline")}${field("phone","Shop number","tel")}${field("delivery","Delivery number","tel")}<small>Changes save when you leave a box.</small></div>
+  <h2>Colour</h2><div class="card row">${colors.map(([v,n])=>`<button type="button" class="swatch ${v===set.color?"on":""}" style="background:${v}" data-a="color" data-id="${v}" aria-label="${n}"></button>`).join("")}<label class="row">Own colour <input type="color" data-set="color" value="${set.color}"></label></div>
+  <h2>Backup</h2><p>Save a backup often and keep a copy off this phone.</p><div class="grid">${btn("backup","","Save backup")}${btn("restore","","Restore backup","alt")}</div><input type="file" id="file" accept=".json,application/json" hidden>
+  <h2>Help</h2><details class="card"><summary>How to use</summary><p>Tap an item to record a sale. Use Stock to manage the menu and counts, and Credit for customers who pay later.</p><p>Records stay on this phone. Without a backup, they are lost if the phone is lost.</p><p>To install, open the app link while online and choose “Install app” or “Add to Home screen”.</p></details>
+  <h2>Start over</h2>${btn("wipe","","Delete all my records","alt")}`;
 }};
 function render(){
   $("main").innerHTML=views[tab]();
-  $("nav").innerHTML=[["Today","Today"],["Sell","Record"],["Menu","Stock/Menu"],["Tabs","Credit/Tabs"],["More","More"]].map(([k,l])=>btn("go",k,l,k===tab?"on":"")).join("");
+  const tabs=[["Today","Today","M3 11l9-8 9 8M5 10v10h14V10"],["Sell","Record","M12 5v14M5 12h14"],["Menu","Stock","M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"],["Tabs","Credit","M3 6h18v12H3zM3 10h18"],["More","Settings","M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"]];
+  $("nav").innerHTML=tabs.map(([k,l,d])=>btn("go",k,`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><span>${l}</span>`,k===tab?"on":"")).join("");
 }
 const acts={
   go(id){tab=id;render();scrollTo(0,0)},
@@ -146,10 +168,13 @@ const acts={
   paid(id){const p=db.people.find(x=>x.id===id),o=Math.round(owes(id)*100)/100;
     if(o<=0)return alert(p.name+" owes nothing.");
     const n=money("Amount paid (R)",o);if(n)add({type:"paid",amt:Math.min(n,o),person:id,note:p.name})},
-  backup(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:"application/json"}));
+  backup(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({...db,settings:set})],{type:"application/json"}));
     a.download="mabheniza-backup-"+new Date().toLocaleDateString("en-CA")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},
   restore(){$("#file").click()},
-  wa(){open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent("Hi, I use the MABHENIZA TAKE-AWAY app and want to ask about an online upgrade."),"_blank")},
+  sub(id){sub=id;render()},
+  color(id){set.color=id;saveSet();render()},
+  pick(){$("#logofile").click()},
+  nologo(){if(confirm("Remove the logo and show M again?")){set.logo="";saveSet();render()}},
   wipe(){if(confirm("Delete ALL records? Save a backup first.")&&confirm("Are you sure? This cannot be undone.")){db=fresh();save()}}
 };
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)acts[b.dataset.a](b.dataset.id)});
@@ -158,11 +183,20 @@ document.addEventListener("submit",e=>{e.preventDefault();const f=e.target.eleme
   db.products.push({id:uid(),name,price,cat:f.c.value.trim()||"Other",trackStock:s>=0,stock:s>=0?s:0});save();toast("Added "+name)});
 document.addEventListener("change",async e=>{if(e.target.id!=="file"||!e.target.files[0])return;
   try{const d=JSON.parse(await e.target.files[0].text());if(!valid(d))throw 0;
-    if(confirm("Replace the records on this phone with this backup?")){db=d;save();toast("Backup restored")}}
+    if(confirm("Replace the records on this phone with this backup?")){const {settings,...rec}=d;db=rec;if(settings){set=clean(settings);saveSet()}save();toast("Backup restored")}}
   catch(x){alert("That file is not a valid backup.")}
   e.target.value=""});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&tab==="Today")render()});
-render();
+document.addEventListener("change",async e=>{const t=e.target;
+  if(t.dataset.set){set[t.dataset.set]=t.value.trim();saveSet();if(t.type==="color")render()}
+  if(t.id==="logofile"&&t.files[0]){
+    try{const i=await createImageBitmap(t.files[0]),k=Math.min(1,256/Math.max(i.width,i.height)),c=document.createElement("canvas");
+      c.width=Math.round(i.width*k)||1;c.height=Math.round(i.height*k)||1;c.getContext("2d").drawImage(i,0,0,c.width,c.height);
+      set.logo=c.toDataURL("image/png");saveSet();render();toast("Logo saved")}
+    catch(x){alert("That picture could not be used. Try a JPG or PNG.")}
+  }
+});
+brand();render();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 navigator.storage?.persist?.();
 </script>
